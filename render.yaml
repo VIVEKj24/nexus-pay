@@ -1,0 +1,26 @@
+services:
+  # 1. FastAPI Fraud Detection Model
+  - type: web
+    name: nexuspay-fraud-api
+    env: python
+    buildCommand: "cd fraud_api && pip install -r requirements.txt"
+    startCommand: "cd fraud_api && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.0" # Change this to your local python version if needed
+
+  # 2. Next.js NexusPay Platform
+  - type: web
+    name: nexuspay-frontend
+    env: node
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm run start"
+    envVars:
+      - key: NODE_ENV
+        value: "production"
+      # This magical syntax automatically pulls the URL of the Python service created above!
+      - key: FRAUD_MODEL_URL
+        fromService:
+          type: web
+          name: nexuspay-fraud-api
+          property: url
