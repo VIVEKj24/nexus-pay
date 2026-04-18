@@ -18,9 +18,9 @@ services:
     envVars:
       - key: NODE_ENV
         value: "production"
-      # This magical syntax automatically pulls the URL of the Python service created above!
+      # This syntax pulls the internal host:port string of the Python service created above
       - key: FRAUD_MODEL_URL
         fromService:
           type: web
           name: nexuspay-fraud-api
-          property: url
+          property: hostport

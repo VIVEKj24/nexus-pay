@@ -74,7 +74,10 @@ export function computeFraudFeatures(userId: string, transactionId: string): Fra
 
 export async function callFraudModel(features: FraudFeatures): Promise<{ predicted_class: 'fraud' | 'not_fraud'; score: number }> {
   try {
-    const fraudModelUrl = process.env.FRAUD_MODEL_URL || 'http://localhost:8000';
+    let fraudModelUrl = process.env.FRAUD_MODEL_URL || 'http://localhost:8000';
+    if (!fraudModelUrl.startsWith('http')) {
+      fraudModelUrl = `http://${fraudModelUrl}`;
+    }
     const response = await fetch(`${fraudModelUrl}/predict`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
